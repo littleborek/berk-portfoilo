@@ -3,18 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berk Kocabörek | IT Infrastructure &amp; Linux Systems</title>
-  <meta name="description" content="Berk Kocabörek, final-year Computer Engineering student at Akdeniz University. Linux server setup, self-hosting, and infrastructure monitoring. View the English or Turkish CV and explore selected projects.">
+  <title>Berk Kocabörek | Enterprise IT &amp; Infrastructure</title>
+  <meta name="description" content="Berk Kocabörek, final-year Computer Engineering student at Akdeniz University. Linux, Docker, virtual network labs, and domain email. View the English or Turkish CV and explore selected projects.">
   <link rel="canonical" href="https://berkk.online/">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Berk Kocabörek | IT Infrastructure &amp; Linux Systems">
+  <meta property="og:title" content="Berk Kocabörek | Enterprise IT &amp; Infrastructure">
   <meta property="og:description" content="Linux servers, Docker home labs, and the AI-Ops Dashboard. English and Turkish CVs available.">
   <meta property="og:url" content="https://berkk.online/">
   <meta property="og:image" content="https://berkk.online/dist/profile.jpg">
   <meta name="twitter:card" content="summary">
   <link rel="preload" href="fonts/inter-latin-tr.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="dist/app.css">
+  <link rel="stylesheet" href="dist/avatar.css">
+  <link rel="stylesheet" href="avatar/depth.css">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -39,8 +41,8 @@
       <a class="brand" href="#home">Berk Kocabörek</a>
       <nav class="site-nav">
         <a class="nav-link" href="#documents">CV</a>
-        <a class="nav-link" href="#projects" data-tr="Projeler">Work</a>
         <a class="nav-link" href="#about" data-tr="Profil">Profile</a>
+        <a class="nav-link" href="#projects" data-tr="Projeler">Work</a>
         <a class="nav-link" href="#contact" data-tr="İletişim">Contact</a>
       </nav>
       <div class="language-switch" role="group" aria-label="Language / Dil">
@@ -54,8 +56,8 @@
     <section class="shell hero" id="home">
       <div class="hero-copy">
         <h1><span data-tr="Merhaba, ben">Hi, I’m</span> <span class="typing-effect">Berk</span></h1>
-        <p class="hero-role" data-tr="IT Altyapısı ve Linux Sistemleri">IT Infrastructure &amp; Linux Systems</p>
-        <p class="hero-intro" data-tr="Akdeniz Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisiyim. Linux sunucuları kuruyor, kendi servislerimi Docker ile çalıştırıyor ve yerel laboratuvarımda sistem izlemeyi deniyorum.">I’m a final-year Computer Engineering student at Akdeniz University. I set up Linux servers, self-host services with Docker, and experiment with infrastructure monitoring in my home lab.</p>
+        <p class="hero-role" data-tr="Kurumsal BT ve Altyapı">Enterprise IT &amp; Infrastructure</p>
+        <p class="hero-intro" data-tr="Akdeniz Üniversitesi Bilgisayar Mühendisliği son sınıf öğrencisiyim. Kurumlarda sunucuların, ağların ve kullanıcı erişiminin nasıl birlikte çalıştığını öğrenmek hoşuma gidiyor. Kendi laboratuvarımda Linux sunucuları kuruyor, Docker ile servis çalıştırıyor ve sanal ağlar deniyorum. Alan adım için e-posta kurdum. Şu sıralar kimlik yönetimi ve güvenli erişim üzerine çalışıyorum.">I’m a final-year Computer Engineering student at Akdeniz University. I enjoy figuring out how servers, networks, and user access fit together in an organization. I explore these ideas through Linux, Docker, virtual network labs, and my own domain email setup. I’m currently learning about identity management and secure access.</p>
         <section class="cv-panel panel" id="documents" aria-labelledby="cv-title">
           <h2 id="cv-title">CV</h2>
           <div class="cv-row">
@@ -70,12 +72,32 @@
           </div>
         </section>
         <div class="text-links">
-          <a class="profile-link featured-link" href="#ai-ops" data-tr="AI‑Ops Dashboard’u incele ↓">Explore AI‑Ops Dashboard ↓</a>
           <a class="profile-link" href="https://github.com/littleborek">GitHub ↗</a>
           <a class="profile-link" href="https://www.linkedin.com/in/berk-kocaborek">LinkedIn ↗</a>
         </div>
       </div>
-      <a class="scroll-arrow" href="#projects" aria-label="Projects / Projeler">↓</a>
+      <section class="panel recruiter-summary" id="about" aria-labelledby="about-title">
+        <h2 class="section-title" id="about-title" data-tr="Profil ve yetkinlikler">Profile &amp; skills</h2>
+        <div class="profile-identity">
+          <img src="dist/profile.jpg" width="80" height="80" alt="" loading="lazy">
+          <div>
+            <h3>Berk Kocabörek</h3>
+            <p data-tr="Akdeniz Üniversitesi · Bilgisayar Mühendisliği">Akdeniz University · Computer Engineering</p>
+          </div>
+        </div>
+        <p data-tr="Son sınıf · 2027 mezuniyeti bekleniyor · Antalya, Türkiye">Final year · Graduating 2027 · Antalya, Türkiye</p>
+        <p data-tr="İngilizce · İleri seviye (C1) · YÖKDİL 92,5">English · Advanced (C1) · YÖKDİL 92.5</p>
+        <dl class="skills" id="skills">
+          <div><dt data-tr="Sistem ve bulut">Systems &amp; cloud</dt><dd>Linux / RHEL 9 · Docker · CasaOS · K3s</dd></div>
+          <div><dt data-tr="Ağ ve güvenlik">Networking &amp; security</dt><dd>TCP/IP · VLAN · DNS · TLS</dd></div>
+          <div><dt data-tr="Otomasyon ve izleme">Automation &amp; observability</dt><dd>Bash · Python · Prometheus · Grafana</dd></div>
+          <div><dt data-tr="Bulut ve dağıtım">Cloud &amp; deployment</dt><dd>AWS · Cloudflare · Nginx · GitHub Actions</dd></div>
+        </dl>
+        <a class="credential-link" href="downloads/red-hat-rh124-attendance.pdf" download>
+          <strong>Red Hat System Administration I</strong>
+          <span data-tr="Red Hat Academy · RH124-9.0 · Katılım belgesi ↓">Red Hat Academy · RH124-9.0 · Certificate of attendance ↓</span>
+        </a>
+      </section>
     </section>
 
     <section class="shell section animate-on-scroll" id="projects">
@@ -87,9 +109,8 @@
             <p class="project-context" data-tr="Kişisel proje · Yerel laboratuvarda çalıştırıldı">Solo project · Run in my home lab</p>
             <p data-tr="Bir servis yavaşladığında metriklere ve loglara tek yerden bakabilmek için bu paneli geliştirdim. Linux sunucularından ve Docker konteynerlerinden gelen verileri bir araya getiriyor ve olası nedenleri incelemek için yerel model desteği sunuyor.">I built this dashboard to see metrics and logs in one place when a service slows down. It brings together data from Linux hosts and Docker containers and supports local inference to help investigate possible causes.</p>
             <ul class="project-details">
-              <li data-tr="Ajan kimlik doğrulaması için mTLS, komut bütünlüğü için RSA imzaları">mTLS for agent authentication and RSA signatures for command integrity</li>
-              <li data-tr="Prometheus metrikleri, Grafana panoları ve canlı konteyner logları">Prometheus metrics, Grafana dashboards, and live container logs</li>
-              <li data-tr="LM Studio üzerinden yerel model, LangGraph ile tanılama akışına yönlendirme">Local model via LM Studio, with LangGraph routing for diagnostics</li>
+              <li data-tr="Linux ve Docker telemetrisi; Prometheus metrikleri ve Grafana panoları">Linux and Docker telemetry with Prometheus metrics and Grafana dashboards</li>
+              <li data-tr="mTLS ajan güvenliği ve isteğe bağlı yerel AI destekli tanılama">mTLS agent security and optional local AI-assisted diagnostics</li>
             </ul>
             <ul class="tags">
               <li>Spring Boot</li><li>Angular</li><li>Docker</li><li>Prometheus</li><li>Grafana</li>
@@ -97,35 +118,20 @@
             <a class="text-link" href="https://github.com/littleborek/devops-dashboard" data-tr="GitHub deposunu aç ↗">View GitHub repository ↗</a>
           </div>
           <figure class="project-figure">
-            <img src="images/ai-ops-dashboard.webp" width="1200" height="258" loading="lazy" alt="AI-Ops Dashboard overview with server, Docker, and Kubernetes summaries" data-alt-tr="Sunucu, Docker ve Kubernetes özetlerini gösteren AI-Ops Dashboard ekranı">
+            <img src="images/ai-ops-dashboard.webp" width="1440" height="1000" loading="lazy" alt="Current DevOps Dashboard server inventory with live CPU and memory telemetry" data-alt-tr="Canlı CPU ve bellek telemetrisiyle güncel DevOps Dashboard sunucu envanteri">
             <figcaption data-tr="AI-Ops Dashboard · Sunucu ve konteyner özeti">AI-Ops Dashboard · Server and container overview</figcaption>
           </figure>
           <section class="project-case" aria-labelledby="ai-ops-flow-title">
-            <h4 id="ai-ops-flow-title" data-tr="Sistem nasıl çalışıyor?">How the system works</h4>
-            <ol class="architecture-flow">
-              <li>
-                <strong data-tr="Linux ajanı">Linux agent</strong>
-                <span data-tr="Bash/Python ajanı sunucu ve konteyner verilerini toplar.">A Bash/Python agent collects host and container telemetry.</span>
-              </li>
-              <li>
-                <strong data-tr="Metrikler ve loglar">Metrics and logs</strong>
-                <span data-tr="Spring Boot metrikleri Prometheus’a sunar. Grafana bunları görselleştirir, Angular paneli canlı logları gösterir.">Spring Boot exposes metrics to Prometheus. Grafana charts them and the Angular dashboard displays live logs.</span>
-              </li>
-              <li>
-                <strong data-tr="Yerel tanılama">Local diagnostics</strong>
-                <span data-tr="Tanılama için ilgili telemetriyi yerel modele iletir ve olası nedenleri panelde gösterir.">The dashboard passes relevant telemetry to a local model and displays possible causes.</span>
-              </li>
-            </ol>
             <div class="project-evidence">
               <div>
-                <h4 data-tr="Örnek tanılama çıktısı">Example diagnostic output</h4>
-                <p data-tr="Bu prototip ekranında disk doluluğu %97 olarak görünüyor. Model, disk alanını olası bir etken olarak işaretliyor. Bu çıktı, incelemeye nereden başlanabileceğini gösteriyor.">This prototype screenshot shows a reported disk usage of 97%. The model flags disk space as a possible factor, giving the operator a starting point for investigation.</p>
+                <h4 id="ai-ops-flow-title" data-tr="Bağlam destekli AI tanılama">Context-aware AI diagnostics</h4>
+                <p data-tr="Güncel arayüz, bir sunucunun bağlamını AI Assistant’a ekleyip telemetri ve varsa son loglarla soru sormayı sağlar.">The current interface lets an operator attach a server's context to the AI Assistant, including its snapshot and available recent logs.</p>
               </div>
               <figure class="project-figure">
                 <a class="diagnostic-image-link" href="images/ai-ops-diagnosis.webp">
-                  <img src="images/ai-ops-diagnosis.webp" width="1000" height="500" loading="lazy" alt="AI-Ops prototype analysis discussing reported disk usage of 97 percent" data-alt-tr="Yüzde 97 olarak bildirilen disk doluluğunu inceleyen AI-Ops prototip çıktısı">
+                  <img src="images/ai-ops-diagnosis.webp" width="1440" height="1100" loading="lazy" alt="Current AI Assistant with a selected server context" data-alt-tr="Seçili sunucu bağlamını gösteren güncel AI Assistant arayüzü">
                 </a>
-                <figcaption data-tr="Yerel AI‑Ops prototipinden ekran görüntüsü">Screenshot from the local AI‑Ops prototype</figcaption>
+                <figcaption data-tr="AI Assistant · seçili sunucu bağlamı">AI Assistant · selected server context</figcaption>
               </figure>
             </div>
           </section>
@@ -133,7 +139,6 @@
         <div class="project-card supporting-project" id="architecture" data-topics="linux casaos docker k3s kubernetes home lab">
           <h3 data-tr="Linux ev laboratuvarı">Linux home lab</h3>
           <p data-tr="CasaOS ve Docker ile kendi servislerimi yerelde çalıştırdım. K3s ile küçük bir Kubernetes ortamı kurup konteynerlerin küme üzerinde nasıl yönetildiğini denedim.">I ran self-hosted services locally with CasaOS and Docker. I also set up a small Kubernetes environment with K3s to experiment with running containers in a cluster.</p>
-          <a class="text-link" href="https://github.com/littleborek/berk-portfoilo/tree/main/k8s" data-tr="K3s laboratuvar manifestlerini incele ↗">View K3s lab manifests ↗</a>
         </div>
         <div class="project-card supporting-project" data-topics="python algorithms tsp christofides greedy">
           <h3 data-tr="Metrik TSP algoritmaları">Metric TSP algorithms</h3>
@@ -143,42 +148,13 @@
       </div>
     </section>
 
-    <section class="shell section animate-on-scroll" id="about">
-      <h2 class="section-title" data-tr="Profil ve yetkinlikler">Profile &amp; skills</h2>
-      <div class="profile-grid">
-        <div class="panel" id="experience">
-          <div class="profile-identity">
-            <img src="dist/profile.jpg" width="80" height="80" alt="" loading="lazy">
-            <div>
-              <h3>Berk Kocabörek</h3>
-              <p data-tr="Akdeniz Üniversitesi">Akdeniz University</p>
-            </div>
-          </div>
-          <p data-tr="Bilgisayar Mühendisliği, lisans · 4. sınıf">BSc in Computer Engineering · Final year</p>
-          <p data-tr="2023–2027 (beklenen) · Antalya, Türkiye">2023–2027 (expected) · Antalya, Türkiye</p>
-          <p data-tr="İngilizce · Profesyonel çalışma düzeyi (YÖKDİL 92,5)">English · Professional working proficiency (YÖKDİL 92.5)</p>
-          <p data-tr="Erasmus+ Staj Hareketliliği seçeneğine açığım.">Open to Erasmus+ traineeship opportunities.</p>
-          <p data-tr="2027 sonbaharından itibaren junior rollere uygun.">Available for junior roles from fall 2027.</p>
-        </div>
-        <div class="panel" id="skills">
-          <dl class="skills">
-            <div><dt data-tr="Sistem ve bulut">Systems &amp; cloud</dt><dd>Linux / RHEL 9 · Docker · CasaOS · K3s / Kubernetes</dd></div>
-            <div><dt data-tr="Ağ ve güvenlik">Networking &amp; security</dt><dd>TCP/IP · VLAN · DNS · TLS · Cisco Networking Academy</dd></div>
-            <div><dt data-tr="Bulut ve dağıtım">Cloud &amp; deployment</dt><dd>AWS · Cloudflare · Nginx · GitHub Actions</dd></div>
-            <div><dt data-tr="Otomasyon ve izleme">Automation &amp; observability</dt><dd>Bash · Python · Prometheus · Grafana</dd></div>
-          </dl>
-          <a class="credential-link" href="downloads/red-hat-rh124-attendance.pdf" download>
-            <strong>Red Hat System Administration I</strong>
-            <span data-tr="Red Hat Academy · RH124-9.0 · Katılım belgesi ↓">Red Hat Academy · RH124-9.0 · Certificate of attendance ↓</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <section class="shell section contact-section animate-on-scroll" id="contact">
       <div>
         <h2 class="section-title" data-tr="İletişim">Get in touch</h2>
-        <a class="text-link email-link" href="mailto:kocaborek.berkk@gmail.com">kocaborek.berkk@gmail.com</a>
+        <div class="contact-emails">
+          <a class="text-link email-link" href="mailto:kocaborek@berkk.online">kocaborek@berkk.online</a>
+          <a class="text-link email-link" href="mailto:kocaborek.berkk@gmail.com">kocaborek.berkk@gmail.com</a>
+        </div>
       </div>
       <form class="panel contact-form" id="contact-form" action="https://formspree.io/f/xdkyzopw" method="post">
         <div class="contact-fields">
@@ -197,6 +173,9 @@
     <a class="back-link" href="#home" data-tr="Başa dön ↑">Back to top ↑</a>
   </footer>
   <script src="dist/script.js" defer></script>
+  <script src="dist/avatar.js" defer></script>
+  <script src="dist/speech.js" defer></script>
+  <script src="dist/clone-speech.js" defer></script>
   <script src="dist/chatbot.js" defer></script>
 </body>
 </html>

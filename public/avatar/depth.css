@@ -1,0 +1,84 @@
+.avatar-depth-stage {
+  --view-angle: 0deg;
+  --parallax: 0px;
+}
+
+.avatar-depth-stage.chatbot-persona {
+  --view-angle: 8deg;
+  --parallax: 0.56px;
+}
+
+.berk-avatar--depth {
+  --neck-pivot: 51% 69%;
+  --sprite: url("berk-middlepart/master.png");
+}
+
+.avatar-depth-stage .berk-avatar--depth::before,
+.avatar-depth-stage .berk-avatar--depth::after,
+.berk-avatar__head::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: var(--sprite) center / contain no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* Back curls and shoulder silhouette sit behind the face plane. */
+.avatar-depth-stage .berk-avatar--depth::before {
+  clip-path: inset(0 0 44% 0);
+  transform-origin: var(--neck-pivot);
+  transform: perspective(420px) translateX(calc(var(--parallax) * -0.35)) rotateY(var(--view-angle));
+  z-index: 0;
+}
+
+.avatar-depth-stage .berk-avatar--depth::after {
+  clip-path: polygon(0 59%, 40% 59%, 43% 69%, 50% 70.5%, 57% 70%, 63% 65%, 64% 59%, 100% 59%, 100% 100%, 0 100%);
+  transform-origin: var(--neck-pivot);
+  transform: perspective(610px) rotateY(calc(var(--view-angle) * 0.8));
+  z-index: 1;
+}
+
+.berk-avatar__head {
+  position: absolute;
+  inset: 0;
+  /* Keep the forehead, ears, face and neck on one plane with the expressions. */
+  clip-path: polygon(30% 21%, 40% 12%, 62% 12%, 72% 22%, 73% 44%, 69% 51%, 63% 56%, 63% 67%, 59% 70%, 53% 71.5%, 46% 71%, 41% 68%, 41% 56%, 32% 51%, 29% 43%);
+  transform-origin: var(--neck-pivot);
+  transform: perspective(420px) rotateY(var(--view-angle)) skewX(calc(var(--view-angle) * -0.07));
+  z-index: 2;
+}
+
+.berk-avatar__head::after {
+  clip-path: polygon(33% 20%, 43% 10%, 63% 11%, 71% 21%, 64% 31%, 61% 25%, 56% 21%, 50% 20%, 46% 22%, 44% 28%, 39% 32%);
+  transform: translateX(calc(var(--parallax) * 0.22));
+  z-index: 6;
+}
+
+.avatar-depth-stage .berk-avatar--depth:has(.berk-avatar__fallback:not([hidden]))::before,
+.avatar-depth-stage .berk-avatar--depth:has(.berk-avatar__fallback:not([hidden]))::after,
+.berk-avatar--depth:has(.berk-avatar__fallback:not([hidden])) .berk-avatar__head::after {
+  display: none;
+}
+
+#depth[aria-pressed="true"] {
+  border-color: #b19aff;
+  background: #36274f;
+}
+
+.view-angle {
+  accent-color: #b19aff;
+  width: 100%;
+}
+
+/* At the center, render the intact sprite rather than compositing cutouts. */
+.avatar-depth-stage:not(.stage--angled) .berk-avatar--depth::before,
+.avatar-depth-stage:not(.stage--angled) .berk-avatar--depth::after,
+.avatar-depth-stage:not(.stage--angled) .berk-avatar__head::after {
+  display: none;
+}
+
+.avatar-depth-stage:not(.stage--angled) .berk-avatar__head {
+  clip-path: none;
+  transform: none;
+}

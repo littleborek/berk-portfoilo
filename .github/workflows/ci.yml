@@ -38,6 +38,15 @@ jobs:
       - name: 🎨 Run CSS Linter (Stylelint)
         run: npm run lint:css
 
+      - name: Check Avatar Assets and Speech Lifecycle
+        run: npm run test:avatar
+
+      - name: Check Chat Guardrails
+        run: node --test tests/chat-guardrails.test.mjs
+
+      - name: Check Local Voice API
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+
   build: # Tailwind Derlemesi ve Optimizasyon
     needs: ci_check
     name: Build and Optimize Assets

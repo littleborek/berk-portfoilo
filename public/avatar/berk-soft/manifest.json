@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "size": 256,
+  "poster": "master.png",
+  "base": "base.png",
+  "layers": {
+    "mouth": {
+      "rest": "mouth/rest.png",
+      "small": "mouth/small.png",
+      "wide": "mouth/wide.png",
+      "ou": "mouth/ou.png",
+      "ei": "mouth/ei.png",
+      "mbp": "mouth/mbp.png",
+      "fv": "mouth/fv.png"
+    },
+    "eyes": {
+      "open": "eyes/open.png",
+      "half": "eyes/half.png",
+      "closed": "eyes/closed.png"
+    },
+    "brows": {
+      "neutral": "brows/neutral.png",
+      "raised": "brows/raised.png"
+    }
+  },
+  "regions": {
+    "mouth": [
+      {
+        "left": 114,
+        "top": 111,
+        "width": 42,
+        "height": 28
+      }
+    ],
+    "eyes": [
+      {
+        "left": 102,
+        "top": 83,
+        "width": 29,
+        "height": 15
+      },
+      {
+        "left": 137,
+        "top": 83,
+        "width": 28,
+        "height": 15
+      }
+    ],
+    "brows": [
+      {
+        "left": 101,
+        "top": 71,
+        "width": 29,
+        "height": 12
+      },
+      {
+        "left": 136,
+        "top": 71,
+        "width": 30,
+        "height": 12
+      }
+    ]
+  },
+  "description": "Berk soft pixel avatar. Full-canvas registered replacement patches; speech motion is approximate."
+}

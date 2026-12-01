@@ -135,14 +135,15 @@ textarea:focus-visible {
 .hero {
   position: relative;
   display: grid;
-  min-height: min(43rem, calc(100svh - 4.5rem));
-  place-items: center;
-  padding-block: 3rem 4.5rem;
-  text-align: center;
+  grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  min-height: auto;
+  padding-block: clamp(2.5rem, 7vh, 4.5rem);
 }
 
 .hero-copy {
-  max-width: 43rem;
+  min-width: 0;
 }
 
 .hero h1 {
@@ -183,7 +184,7 @@ textarea:focus-visible {
 
 .hero-intro {
   max-width: 35rem;
-  margin: 0.85rem auto 0;
+  margin: 0.85rem 0 0;
   color: var(--muted);
 }
 
@@ -306,7 +307,7 @@ textarea:focus-visible {
 .text-links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 1.25rem;
   margin-top: 1.25rem;
   color: var(--muted);
@@ -481,6 +482,10 @@ textarea:focus-visible {
   margin-bottom: 0.8rem;
 }
 
+#architecture {
+  grid-column: 1 / -1;
+}
+
 .text-link {
   align-self: flex-start;
   font-size: 0.9rem;
@@ -511,7 +516,7 @@ textarea:focus-visible {
 
 .cv-panel {
   width: min(100%, 31rem);
-  margin: 1.55rem auto 0;
+  margin: 1.25rem 0 0;
   padding: 0.75rem 1rem 0.9rem;
   text-align: left;
 }
@@ -560,10 +565,48 @@ textarea:focus-visible {
   text-underline-offset: 0.22em;
 }
 
+.recruiter-summary {
+  align-self: center;
+  padding: clamp(1.15rem, 2.5vw, 1.75rem);
+  scroll-margin-top: 6rem;
+}
+
+.recruiter-summary .section-title {
+  margin-bottom: 0.9rem;
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+}
+
+.recruiter-summary .profile-identity {
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+}
+
+.recruiter-summary .profile-identity img {
+  width: 52px;
+  height: 52px;
+}
+
+.recruiter-summary .skills {
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.recruiter-summary .skills dd {
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
 .contact-section {
   display: grid;
   grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
   gap: 1.5rem;
+}
+
+.contact-emails {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
 }
 
 .email-link {
@@ -648,8 +691,31 @@ textarea:focus-visible {
   }
 
   .hero {
+    grid-template-columns: minmax(0, 1fr);
     min-height: auto;
-    padding-block: 2.5rem 4.5rem;
+    gap: 1.5rem;
+    padding-block: 2.5rem 2rem;
+  }
+
+  .hero-copy {
+    text-align: center;
+  }
+
+  .hero-intro {
+    margin-inline: auto;
+  }
+
+  .cv-panel {
+    margin-inline: auto;
+  }
+
+  .text-links {
+    justify-content: center;
+  }
+
+  .recruiter-summary {
+    width: min(100%, 38rem);
+    justify-self: center;
   }
 
   .section {
@@ -763,7 +829,7 @@ textarea:focus-visible {
   right: 1.5rem;
   z-index: 9998;
   width: 380px;
-  max-height: 520px;
+  height: min(600px, calc(100dvh - 8rem));
   border-radius: 1rem;
   background: rgba(10, 10, 15, 0.92);
   backdrop-filter: blur(20px);
@@ -787,6 +853,7 @@ textarea:focus-visible {
 
 .chatbot-header {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
   padding: 0.875rem 1rem;
@@ -796,6 +863,7 @@ textarea:focus-visible {
 
 .chatbot-header-info {
   display: flex;
+  min-width: 0;
   align-items: center;
   gap: 0.75rem;
 }
@@ -812,6 +880,64 @@ textarea:focus-visible {
   flex-shrink: 0;
 }
 
+.chatbot-avatar.chatbot-persona {
+  --avatar-size: 4.5rem;
+
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 0.8rem;
+  background: rgba(177, 154, 255, 0.06);
+}
+
+.chatbot-persona:has(.berk-avatar) > svg {
+  display: none;
+}
+
+#chatbot-icon-open {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  border-radius: inherit;
+}
+
+.chatbot-window[hidden] {
+  display: none;
+}
+
+.chatbot-privacy,
+.chatbot-speech-status {
+  padding: 0.55rem 1rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.chatbot-privacy {
+  border-bottom: 1px solid var(--line);
+  flex: 0 0 auto;
+}
+
+.chatbot-speech-status[hidden] {
+  display: none;
+}
+
+.chatbot-speech-button {
+  display: block;
+  min-height: 2.75rem;
+  margin-top: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(177, 154, 255, 0.4);
+  border-radius: 0.5rem;
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.chatbot-speech-button[aria-pressed="true"] {
+  background: rgba(177, 154, 255, 0.16);
+}
+
 .chatbot-title {
   font-weight: 700;
   font-size: 0.925rem;
@@ -822,12 +948,14 @@ textarea:focus-visible {
 
 .chatbot-status {
   font-size: 0.7rem;
-  color: #7c3aed;
+  color: var(--muted);
   display: block;
   line-height: 1.2;
 }
 
 .chatbot-close-btn {
+  min-width: 44px;
+  min-height: 44px;
   background: none;
   border: none;
   color: rgba(255, 255, 255, 0.5);
@@ -849,8 +977,7 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  min-height: 280px;
-  max-height: 340px;
+  min-height: 0;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
 }
@@ -1000,6 +1127,7 @@ textarea:focus-visible {
 /* Quick chips */
 .chatbot-chips {
   display: flex;
+  flex: 0 0 auto;
   gap: 0.5rem;
   padding: 0 1rem 0.5rem;
   flex-wrap: wrap;
@@ -1026,6 +1154,7 @@ textarea:focus-visible {
 /* Input area */
 .chatbot-input-area {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1rem;
@@ -1035,6 +1164,7 @@ textarea:focus-visible {
 
 .chatbot-input {
   flex: 1;
+  min-width: 0;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 0.625rem;
@@ -1055,8 +1185,8 @@ textarea:focus-visible {
 }
 
 .chatbot-send-btn {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 0.625rem;
   background: linear-gradient(135deg, #7c3aed, #4f46e5);
   color: #000;
@@ -1084,7 +1214,7 @@ textarea:focus-visible {
     width: calc(100vw - 1.5rem);
     right: 0.75rem;
     bottom: 5.5rem;
-    max-height: 70dvh;
+    height: min(600px, calc(100dvh - 7rem));
   }
 
   .chatbot-bubble {
@@ -1095,8 +1225,7 @@ textarea:focus-visible {
   }
 
   .chatbot-messages {
-    min-height: 200px;
-    max-height: calc(70dvh - 140px);
+    min-height: 0;
   }
 }
 

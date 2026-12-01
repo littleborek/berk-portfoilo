@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Berk · Avatar stüdyosu</title>
+  <link rel="stylesheet" href="../dist/avatar.css">
+  <link rel="stylesheet" href="depth.css">
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #0b0910; color: #eee8f7; }
+    body { max-width: 900px; margin: auto; padding: 24px; }
+    h1 { font-size: clamp(24px, 5vw, 36px); margin-bottom: 8px; }
+    p { line-height: 1.6; color: #c0b8cd; }
+    a { color: #b19aff; }
+    .studio { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 24px; margin: 24px 0; }
+    .stage { display: grid; place-items: center; min-height: 300px; border: 1px solid #443650; border-radius: 16px; background-color: #191322; background-image: conic-gradient(#ffffff06 25%, transparent 0 50%, #ffffff06 0 75%, transparent 0); background-size: 24px 24px; }
+    .stage .berk-avatar { --avatar-size: 256px; }
+    .controls { display: grid; align-content: start; gap: 12px; }
+    label { display: grid; gap: 6px; }
+    textarea { width: 100%; box-sizing: border-box; min-height: 90px; resize: vertical; padding: 10px; background: #1e1728; color: #eee8f7; border: 1px solid #6d587e; border-radius: 8px; font: inherit; }
+    select, button { min-height: 44px; padding: 8px 12px; border: 1px solid #6d587e; border-radius: 8px; background: #1e1728; color: #eee8f7; font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, select:focus-visible { outline: 2px solid #b19aff; outline-offset: 3px; }
+    #status { min-height: 48px; }
+    .small { font-size: 13px; }
+    @media (max-width: 600px) { .studio { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a href="../">← Portfolyoya dön</a>
+  <h1>Avatar stüdyosu</h1>
+  <p>Görseli seç, ağız ve göz katmanlarını dene. Bu sayfa sohbet mesajı göndermez.</p>
+  <div class="studio">
+    <div class="stage avatar-depth-stage" id="portrait"></div>
+    <div class="controls">
+      <label>Tasarım<select id="design"><option value="berk-middlepart/manifest.json">Soft · Middle part</option><option value="berk-soft/manifest.json">Soft · Önceki saç</option><option value="berk-classic/manifest.json">Classic · Doğal (statik)</option></select></label>
+      <button id="depth" type="button" aria-pressed="true">Katmanlı 2.5D</button>
+      <label id="angle-control">Bakış açısı <input class="view-angle" type="range" id="view-angle" min="-14" max="14" value="0"></label>
+      <label>Ağız<select id="mouth"><option value="rest">Nötr</option><option value="small">Az açık</option><option value="wide">A / geniş</option><option value="ou">O / U</option><option value="ei">E / İ</option><option value="mbp">M / B / P</option><option value="fv">F / V</option></select></label>
+      <label>Gözler<select id="eyes"><option value="open">Açık</option><option value="half">Yarı kapalı</option><option value="closed">Kapalı</option></select></label>
+      <label>Kaşlar<select id="brows"><option value="neutral">Nötr</option><option value="raised">Hafif kalkık</option></select></label>
+      <button id="motion" type="button" aria-pressed="false">Sessiz konuşma demosu</button>
+      <label>Ses dili<select id="language"><option value="tr">Türkçe</option><option value="en">English</option></select></label>
+      <label>Ses kaynağı<select id="provider"><option value="browser">Cihaz sesi</option><option value="clone" id="clone-option" disabled>Berk (yerel model)</option></select></label>
+      <label>Konuşma metni<textarea id="speech-text" maxlength="240">Merhaba, ben Berk. Portfolyoma hoş geldiniz.</textarea></label>
+      <button id="speak" type="button" aria-pressed="false">Örnek metni dinle</button>
+    </div>
+  </div>
+  <p id="status" role="status"></p>
+  <p class="small">Ses yalnızca düğmeyle başlar. Cihaz sesi tarayıcının yerel sesini, Berk seçeneği bu bilgisayardaki ses modelini kullanır; model yalnızca yerel geliştirme sunucusunda kullanılabilir. İngilizce hazır karşılama kendi ses kaydımdır; diğer metinler yerel modelle üretilir. Yerel seslerde ağız şekilleri sesin fonetik zamanlamasını izler; cihaz sesi yaklaşık döngü kullanır. Hareketi azalt tercihi açıksa avatar statik kalır. Classic seçeneğinde yalnızca portre gösterilir.</p>
+  <script src="../dist/avatar.js" defer></script>
+  <script src="../dist/speech.js" defer></script>
+  <script src="../dist/clone-speech.js" defer></script>
+  <script src="preview.js" defer></script>
+</body>
+</html>

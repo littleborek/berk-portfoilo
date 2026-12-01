@@ -6,10 +6,11 @@
     "lint:js": "eslint src/js/*.js",
     "lint:css": "stylelint src/css/*.css",
     "lint": "npm run lint:js && npm run lint:css",
-    "build:css": "tailwindcss -i src/css/style.css -o public/dist/app.css --minify",
+    "build:css": "tailwindcss -i src/css/style.css -o public/dist/app.css --minify && cp src/css/avatar.css public/dist/avatar.css",
     "build:js": "mkdir -p public/dist && cp src/js/*.js public/dist/",
     "optimize:img": "node utils/image-optimizer.js",
-    "build": "npm run build:css && npm run build:js && npm run optimize:img"
+    "build": "npm run build:css && npm run build:js && npm run optimize:img",
+    "test:avatar": "node --test tests/avatar.test.cjs tests/speech.test.cjs tests/avatar-assets.test.cjs tests/clone-speech.test.cjs"
   },
   "devDependencies": {
     "eslint": "^8.56.0",

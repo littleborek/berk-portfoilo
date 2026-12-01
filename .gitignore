@@ -15,3 +15,10 @@ npm-debug.log
 # Personal data files
 linkedin.pdf
 summary.txt
+
+# Private internship application assets
+.local/staj-basvurulari/
+
+# Local avatar work and Python bytecode
+/output/avatar/
+__pycache__/
