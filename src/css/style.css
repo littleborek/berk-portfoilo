@@ -905,37 +905,13 @@ textarea:focus-visible {
   display: none;
 }
 
-.chatbot-privacy,
-.chatbot-speech-status {
+.chatbot-privacy {
   padding: 0.55rem 1rem;
   color: var(--muted);
   font-size: 0.72rem;
   line-height: 1.45;
-}
-
-.chatbot-privacy {
   border-bottom: 1px solid var(--line);
   flex: 0 0 auto;
-}
-
-.chatbot-speech-status[hidden] {
-  display: none;
-}
-
-.chatbot-speech-button {
-  display: block;
-  min-height: 2.75rem;
-  margin-top: 0.35rem;
-  padding: 0.35rem 0.7rem;
-  border: 1px solid rgba(177, 154, 255, 0.4);
-  border-radius: 0.5rem;
-  color: var(--accent);
-  font-size: 0.76rem;
-  font-weight: 600;
-}
-
-.chatbot-speech-button[aria-pressed="true"] {
-  background: rgba(177, 154, 255, 0.16);
 }
 
 .chatbot-title {

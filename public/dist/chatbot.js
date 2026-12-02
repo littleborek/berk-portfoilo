@@ -12,13 +12,6 @@
   let isWaiting = false;
   let avatar = null;
   let avatarLoading = null;
-  let speech = null;
-  let speechActive = false;
-  let cloneSelected = false;
-  let voiceChecking = false;
-  let localGreeting = {};
-  let voiceProbed = false;
-  let playingButton = null;
   let focusBeforeOpen = null;
 
   /* ---------- Translations ---------- */
@@ -26,16 +19,7 @@
     tr: {
       title: 'AI Asistan',
       identity: 'Berk’in AI asistanı · Canlı görüşme değil',
-      privacy: 'Sohbet mesajları sunucuya gönderilir. Ses varsayılan olarak kapalıdır; Dinle, cihazdaki yerel sesi kullanır.',
-      clonePrivacy: 'Sohbet sunucuya gönderilir. Dinle, Berk’in ses modelini bu bilgisayarda çalıştırır (en fazla 240 karakter).',
-      cloneReady: 'Berk’in yerel ses modeli hazır. Ses kapalı; Dinle ile başlatın.',
-      cloneLoading: 'Berk’in sesi hazırlanıyor… İlk kullanım biraz sürebilir.',
-      clonePlaying: 'Berk’in yerel model sesi oynatılıyor.',
-      cloneUnavailable: 'Ses üretilemedi veya oynatılamadı. Yeniden Dinle’ye basabilirsiniz.',
-      cloneLength: 'Yerel ses modeli en fazla 240 karakter okuyabilir. Metni okuyabilirsiniz.',
-      play: 'Dinle',
-      stop: 'Durdur',
-      unavailable: 'Bu dilde cihaz üzerinde çalışan ses bulunamadı. Metni okuyabilirsiniz.',
+      privacy: 'Sohbet mesajları sunucuya gönderilir.',
       close: 'Sohbeti kapat',
       send: 'Mesaj gönder',
       welcome: 'Merhaba! 👋 Ben Berk\'in AI asistanıyım. Berk hakkında veya projeleri hakkında sorularınızı yanıtlayabilirim.',
@@ -54,16 +38,7 @@
     en: {
       title: 'AI Assistant',
       identity: 'Berk’s AI assistant · Not a live conversation',
-      privacy: 'Chat messages are sent to the server. Sound is off by default; Play uses a local voice on your device.',
-      clonePrivacy: 'Chat goes to the server. Play runs Berk’s voice model on this computer (up to 240 characters).',
-      cloneReady: 'Berk’s local voice model is ready. Sound is off; press Play to start.',
-      cloneLoading: 'Preparing Berk’s voice… The first use may take a moment.',
-      clonePlaying: 'Playing Berk’s local model voice.',
-      cloneUnavailable: 'Voice generation or playback failed. Press Play to retry.',
-      cloneLength: 'The local voice model supports up to 240 characters. You can still read the text.',
-      play: 'Play',
-      stop: 'Stop',
-      unavailable: 'No on-device voice is available for this language. You can still read the text.',
+      privacy: 'Chat messages are sent to the server.',
       close: 'Close chat',
       send: 'Send message',
       welcome: 'Hello! 👋 I\'m Berk\'s AI assistant. Feel free to ask me anything about Berk or his projects.',
@@ -98,42 +73,6 @@
     return chatTranslations[lang]?.[key] || chatTranslations.tr[key] || key;
   }
 
-  function resetSpeechButton() {
-    if (playingButton) {
-      playingButton.textContent = t('play');
-      playingButton.setAttribute('aria-pressed', 'false');
-    }
-    playingButton = null;
-  }
-
-  function stopSpeech() {
-    speechActive = false;
-    if (speech) speech.stop();
-    if (avatar) {
-      if (isOpen && !document.hidden) avatar.setSpeaking(false);
-      else avatar.stop();
-    }
-    resetSpeechButton();
-  }
-
-  function showSpeechUnavailable(reason) {
-    const status = document.getElementById('chatbot-speech-status');
-    if (status) {
-      status.hidden = false;
-      let key = 'unavailable';
-      if (cloneSelected) key = reason === 'length' ? 'cloneLength' : 'cloneUnavailable';
-      status.textContent = t(key);
-    }
-  }
-
-  function refreshSpeechAvailability() {
-    const status = document.getElementById('chatbot-speech-status');
-    if (!status) return;
-    status.hidden = !cloneSelected && Boolean(speech && speech.isSupported(getLang()));
-    status.textContent = status.hidden ? '' : t('unavailable');
-    if (cloneSelected) status.textContent = t('cloneReady');
-  }
-
   async function mountAvatar() {
     if (avatar || avatarLoading || !window.BerkAvatar) return;
     avatarLoading = (async () => {
@@ -148,7 +87,6 @@
         const depth = manifestURL.href === new URL('berk-middlepart/manifest.json', configURL).href;
         portrait.classList.toggle('stage--angled', depth);
         avatar = await window.BerkAvatar.mount(portrait, manifestURL.href, { depth });
-        if (speechActive && isOpen && !document.hidden) avatar.setSpeaking(true);
         const fallback = portrait.querySelector(':scope > svg');
         if (fallback) fallback.remove();
         if (!isOpen || document.hidden) avatar.stop();
@@ -214,7 +152,6 @@
         </button>
       </div>
       <p class="chatbot-privacy" id="chatbot-privacy">${t('privacy')}</p>
-      <p class="chatbot-speech-status" id="chatbot-speech-status" role="status" hidden></p>
       <div class="chatbot-messages" id="chatbot-messages"></div>
       <div class="chatbot-chips" id="chatbot-chips"></div>
       <div class="chatbot-input-area">
@@ -276,15 +213,6 @@
     return html;
   }
 
-  function textForSpeech(text) {
-    return text
-      .replace(/[#*0-9]\uFE0F?\u20E3/gu, ' ')
-      .replace(/\p{Regional_Indicator}|\p{Extended_Pictographic}/gu, ' ')
-      .replace(/\p{Emoji_Modifier}|[\uFE0E-\uFE0F]|\u200D|[\u{E0020}-\u{E007F}]/gu, '')
-      .replace(/[^\S\r\n]+/g, ' ')
-      .trim();
-  }
-
   /* ---------- Message rendering ---------- */
   function addMessage(role, text, options = {}) {
     const messagesContainer = document.getElementById('chatbot-messages');
@@ -307,37 +235,6 @@
         </div>
         <div class="chat-msg-content">${formatReply(text)}</div>
       `;
-      const content = msgDiv.querySelector('.chat-msg-content');
-      if (options.welcome) content.dataset.welcome = getLang();
-      const spoken = document.createElement('span');
-      spoken.className = 'chatbot-spoken-content';
-      spoken.append(...content.childNodes);
-      content.appendChild(spoken);
-      const play = document.createElement('button');
-      play.type = 'button';
-      play.disabled = voiceChecking;
-      play.className = 'chatbot-speech-button';
-      play.dataset.lang = options.lang || getLang();
-      play.textContent = t('play');
-      play.setAttribute('aria-pressed', 'false');
-      play.addEventListener('click', () => {
-        if (playingButton === play) {
-          stopSpeech();
-          return;
-        }
-        const spokenText = textForSpeech(spoken.innerText);
-        if (!spokenText) return;
-        stopSpeech();
-        playingButton = play;
-        if (!speech || !speech.speak(spokenText, play.dataset.lang)) {
-          resetSpeechButton();
-          if (!speech) showSpeechUnavailable();
-          return;
-        }
-        play.textContent = t('stop');
-        play.setAttribute('aria-pressed', 'true');
-      });
-      content.appendChild(play);
     } else {
       if (role === 'system') msgDiv.className = 'chat-message chat-message-system';
       const content = document.createElement('div');
@@ -474,7 +371,7 @@
       const reply = data.reply || '';
 
       chatHistory.push({ role: 'model', text: reply });
-      addMessage('bot', reply, { animate: true, lang: requestLang });
+      addMessage('bot', reply, { animate: true });
 
       // Execute agentic actions
       if (data.actions && data.actions.length > 0) {
@@ -586,8 +483,6 @@
     if (isOpen) {
       focusBeforeOpen = document.activeElement;
       mountAvatar();
-      probeCloneVoice();
-      refreshSpeechAvailability();
       chatWindow.classList.add('chatbot-window-open');
       iconOpen.style.display = 'none';
       iconFallback.style.display = 'none';
@@ -595,8 +490,7 @@
 
       const messagesContainer = document.getElementById('chatbot-messages');
       if (messagesContainer && messagesContainer.children.length === 0) {
-        addMessage('bot', t('welcome'), { animate: true, welcome: true });
-        applyLocalGreeting();
+        addMessage('bot', t('welcome'), { animate: true });
         renderChips();
       }
 
@@ -605,7 +499,6 @@
         if (input && isOpen) input.focus();
       }, 300);
     } else {
-      stopSpeech();
       if (avatar) avatar.stop();
       if (focusBeforeOpen && focusBeforeOpen.isConnected) focusBeforeOpen.focus();
       chatWindow.classList.remove('chatbot-window-open');
@@ -625,7 +518,6 @@
 
   /* ---------- Language sync ---------- */
   function updateChatLanguage() {
-    stopSpeech();
     const titleEl = document.getElementById('chatbot-title');
     const inputEl = document.getElementById('chatbot-input');
 
@@ -635,91 +527,23 @@
       inputEl.setAttribute('aria-label', t('placeholder'));
     }
     document.getElementById('chatbot-identity').textContent = t('identity');
-    document.getElementById('chatbot-privacy').textContent = t(cloneSelected ? 'clonePrivacy' : 'privacy');
+    document.getElementById('chatbot-privacy').textContent = t('privacy');
     document.getElementById('chatbot-close').setAttribute('aria-label', t('close'));
     document.getElementById('chatbot-send').setAttribute('aria-label', t('send'));
     document.getElementById('chatbot-bubble').setAttribute('aria-label', t('title'));
-    document.querySelectorAll('.chatbot-speech-button').forEach(button => {
-      button.textContent = t('play');
-    });
-    refreshSpeechAvailability();
-
     const chipsContainer = document.getElementById('chatbot-chips');
     if (chipsContainer && chipsContainer.style.display !== 'none') {
       renderChips();
     }
   }
 
-  function showCloneStatus(key) {
-    const status = document.getElementById('chatbot-speech-status');
-    status.hidden = false;
-    status.textContent = t(key);
-  }
-
-  function speechCallbacks() {
-    return {
-      onViseme: mouth => { if (avatar && isOpen) avatar.setState({ mouth }); },
-      onStart: (info = {}) => {
-        speechActive = true;
-        if (avatar && isOpen && !info.lipSync) avatar.setSpeaking(true);
-        if (cloneSelected) showCloneStatus('clonePlaying');
-      },
-      onStop: () => {
-        speechActive = false;
-        if (avatar) {
-          if (isOpen && !document.hidden) avatar.setSpeaking(false);
-          else avatar.stop();
-        }
-        resetSpeechButton();
-        if (cloneSelected) refreshSpeechAvailability();
-      },
-      onLoading: () => showCloneStatus('cloneLoading'),
-      onUnavailable: showSpeechUnavailable,
-      onVoicesChanged: refreshSpeechAvailability
-    };
-  }
-
-  function applyLocalGreeting() {
-    const message = document.querySelector('[data-welcome]');
-    if (!message) return;
-    const greeting = localGreeting[message.dataset.welcome];
-    if (typeof greeting === 'string' && greeting.trim()) {
-      message.querySelector('.chatbot-spoken-content').textContent = greeting;
-    }
-  }
-
-  async function probeCloneVoice() {
-    if (voiceProbed || !window.BerkCloneSpeech) return;
-    voiceProbed = true;
-    voiceChecking = true;
-    const config = await window.BerkCloneSpeech.probe();
-    voiceChecking = false;
-    document.querySelectorAll('.chatbot-speech-button').forEach(button => {
-      button.disabled = false;
-    });
-    if (!config || config.previewOnly) return;
-    stopSpeech();
-    if (speech) speech.destroy();
-    cloneSelected = true;
-    localGreeting = config.greeting || {};
-    applyLocalGreeting();
-    speech = window.BerkCloneSpeech.create({ ...speechCallbacks(), endpoint: config.endpoint });
-    document.getElementById('chatbot-privacy').textContent = t('clonePrivacy');
-    refreshSpeechAvailability();
-  }
-
   /* ---------- Init ---------- */
   function init() {
     const { bubble } = createChatbotDOM();
-    if (window.BerkSpeech) speech = window.BerkSpeech.create(speechCallbacks());
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        stopSpeech();
-        if (avatar) avatar.stop();
-      }
+      if (document.hidden && avatar) avatar.stop();
     });
     window.addEventListener('pagehide', () => {
-      stopSpeech();
       if (avatar) avatar.stop();
     });
 

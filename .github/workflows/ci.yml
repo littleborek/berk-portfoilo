@@ -96,9 +96,14 @@ jobs:
           name: dist-files
           path: public/dist
 
+      - name: Stage public site without the local voice studio
+        run: |
+          rsync -a --exclude='/avatar/preview.html' --exclude='/avatar/preview.js' \
+            --exclude='/dist/speech.js' --exclude='/dist/clone-speech.js' public/ .pages-public/
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy public --project-name=${{ secrets.CLOUDFLARE_PROJECT_NAME }} --branch=main
+          command: pages deploy .pages-public --project-name=${{ secrets.CLOUDFLARE_PROJECT_NAME }} --branch=main

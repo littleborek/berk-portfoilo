@@ -45,7 +45,7 @@ Yalnızca statik resim için `version`, `size`, `poster` yeterli. Eksik katmanla
 - `src/js/avatar.js`: bağımsız görsel yükleme, katman, göz kırpma ve yaklaşık ağız hareketi. DOM katmanları kullanır; WebGL/canvas gerektirmez.
 - `src/css/avatar.css`: yeniden kullanılabilir portre stilleri. `--avatar-size` ile görüntü boyutu seçilir.
 - `src/js/speech.js`: cihaz sesi, yaşam döngüsü ve iptal. Avatar resimlerinden bağımsızdır.
-- `src/js/chatbot.js`: mevcut sohbet ve isteğe bağlı görsel/ses bağlantısı.
+- `src/js/chatbot.js`: yazılı sohbet ve isteğe bağlı görsel avatar.
 - `public/avatar/preview.html`: mesaj göndermeden görsel ve katman denemesi.
 
 ```js
@@ -58,11 +58,11 @@ avatar.destroy();              // Tasarım değiştirirken.
 
 ## Ses ve gizlilik
 
-Ses varsayılan kapalıdır; her mesajdaki Dinle/Play kullanıcı hareketiyle çalışır. Yalnızca tarayıcının `localService: true` bildirdiği TR/EN sesler seçilir. Dil sesi yoksa metin erişilebilir kalır; mikrofon veya bulut TTS endpoint'i eklenmedi. Yerel ses durumu tarayıcı ve işletim sistemine bağlıdır. [MDN: localService](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesisVoice/localService).
+Portfolyo sohbeti yazılıdır. Ses oynatma ve ses modelleri yerel avatar stüdyosunda denenebilir. Pages dağıtımı yerel stüdyo sayfasını ve ses oynatma betiklerini dışarıda bırakır. Cihaz sesi seçeneği, tarayıcının `localService: true` bildirdiği TR/EN sesleri kullanır.
 
-Sohbet mesajları Cloudflare’a gider. Sohbet kaydı ve bildirimler varsayılan olarak kapalıdır. Bunlar yalnızca sırasıyla `CHAT_LOGGING=true` ve `CHAT_NOTIFICATIONS=true` ayarlanırsa çalışır. Ses gizliliği, sohbetin tamamının cihazda çalıştığı anlamına gelmez. Gerçek fotoğraflar public klasöre eklenmedi.
+Sohbet mesajları Cloudflare’a gider. Sohbet kaydı ve bildirimler varsayılan olarak kapalıdır. Bunlar yalnızca sırasıyla `CHAT_LOGGING=true` ve `CHAT_NOTIFICATIONS=true` ayarlanırsa çalışır. Gerçek fotoğraflar public klasöre eklenmedi.
 
-Konuşma sohbet kapanınca, dil değişince, sayfa gizlenince veya sayfadan ayrılırken iptal edilir. Eski utterance olayları yeni konuşmayı durduramaz. Uzun/yanıtsız ses işlemleri watchdog ile sonlandırılır. Ekran okuyucu için metin daima görünür kalır; dekoratif portre gizlidir.
+Stüdyoda dil değişince veya sayfadan ayrılırken konuşma iptal edilir. Eski utterance olayları yeni konuşmayı durduramaz. Uzun/yanıtsız cihaz sesi işlemleri zaman aşımıyla sonlandırılır.
 
 ## Hareket ve performans
 
@@ -106,8 +106,7 @@ streaming motoru değildir. En fazla 32 sonuç bellekte saklanır. Sentez kilidi
 aynı anda tek isteğe izin verir. Durdur/gizleme oynatmayı ve tarayıcı isteğini
 iptal eder; başlamış model hesabı sunucuda tamamlanabilir.
 
-Varsayılan olarak API `previewOnly: true` döndürür. Yerel portfolyo sohbetinde klon sesi ve hazır karşılamayı etkinleştirmek için stüdyo sunucusunu `--chat-voice` ile başlatın.
-Mevcut üretim sohbet hizmeti yerel hâle getirilmedi. Stüdyo sohbet API'sini çağırmaz.
+Ses denemesi yerel avatar stüdyosunda yapılır. Stüdyo sohbet API'sini çağırmaz.
 Model sesi yalnızca kullanıcı düğmeye bastığında oynar; ağız hareketi oynatma
 başladığında başlar ve bittiğinde durur. Rhubarb yapılandırıldığında yerel model sesi fonetik zamanlamayı kullanır;
 cihaz sesi yaklaşık döngüde kalır.
